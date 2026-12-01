@@ -1,4 +1,8 @@
 package com.productcontrol.employee
+
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.*
