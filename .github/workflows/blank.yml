@@ -31,12 +31,17 @@ jobs:
           unzip -o ProductControl_Administrador.zip -d fuente
           ls -la fuente
 
+            - name: Comprobar estructura
+        run: |
+          set -e
+          find fuente -maxdepth 3 -type f | sort
+
       - name: Compilar Administrador
         run: |
           set -e
-          cd fuente
+          cd fuente/android_admin
           gradle --no-daemon assembleDebug
-
+          
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
